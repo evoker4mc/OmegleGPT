@@ -7,20 +7,13 @@ load_dotenv()
 
 app = Flask(__name__)
 
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip()
-SUPABASE_PUBLISHABLE_KEY = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip()
-
-
-@app.get("/")
-def index():
-    # The publishable key is meant to be shipped to the browser.
-    # Never pass a secret/service-role key here.
+@app.route("/")
+def home():
     return render_template(
         "index.html",
-        supabase_url=SUPABASE_URL,
-        supabase_key=SUPABASE_PUBLISHABLE_KEY,
+        supabase_url=os.environ["SUPABASE_URL"],
+        supabase_key=os.environ["SUPABASE_PUBLISHABLE_KEY"],
     )
-
 
 @app.get("/healthz")
 def healthz():
