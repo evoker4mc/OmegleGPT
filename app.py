@@ -5,6 +5,9 @@ from flask import Flask, jsonify, render_template
 
 load_dotenv()
 
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_PUBLISHABLE_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY")
+
 app = Flask(__name__)
 
 @app.route("/")
